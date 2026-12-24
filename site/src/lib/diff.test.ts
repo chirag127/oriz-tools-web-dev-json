@@ -2,6 +2,19 @@ import { describe, it, expect } from 'vitest'
 import { diffJson, summarize, deepEqual } from './diff'
 
 describe('diffJson', () => {
+  it('reports own prototype-named keys as additions and removals', () => {
+    const value = JSON.parse('{"__proto__":1,"constructor":2,"toString":3}')
+    expect(diffJson({}, value)).toEqual([
+      { path: '__proto__', kind: 'add', right: 1 },
+      { path: 'constructor', kind: 'add', right: 2 },
+      { path: 'toString', kind: 'add', right: 3 },
+    ])
+    expect(diffJson(value, {})).toEqual([
+      { path: '__proto__', kind: 'remove', left: 1 },
+      { path: 'constructor', kind: 'remove', left: 2 },
+      { path: 'toString', kind: 'remove', left: 3 },
+    ])
+  })
   it('detects add/remove/change', () => {
     const d = diffJson({ a: 1, b: 2 }, { a: 1, b: 3, c: 4 })
     expect(d).toContainEqual({ path: 'b', kind: 'change', left: 2, right: 3 })

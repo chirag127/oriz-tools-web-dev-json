@@ -50,7 +50,7 @@ export function jsonToCsv(value: unknown, delimiter = ','): string {
   }
   const head = cols.map((c) => csvCell(c, delimiter)).join(delimiter)
   const lines = (value as Record<string, unknown>[]).map((row) =>
-    cols.map((c) => csvCell(row[c], delimiter)).join(delimiter),
+    cols.map((c) => csvCell(Object.hasOwn(row, c) ? row[c] : undefined, delimiter)).join(delimiter),
   )
   return [head, ...lines].join('\n')
 }
@@ -130,11 +130,7 @@ export function csvToJson(text: string, delimiter = ','): unknown[] {
   const rows = parseCsv(text, delimiter)
   if (rows.length === 0) return []
   const header = rows[0]
-  return rows.slice(1).map((cells) => {
-    const obj: Record<string, unknown> = {}
-    header.forEach((h, i) => {
-      obj[h] = coerce(cells[i] ?? '')
-    })
-    return obj
-  })
+  return rows.slice(1).map((cells) =>
+    Object.fromEntries(header.map((h, i) => [h, coerce(cells[i] ?? '')])),
+  )
 }

@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { jsonToCsv, csvToJson, splitCsvLine, flatten } from './convert'
 
 describe('jsonToCsv', () => {
+  it('leaves missing prototype-named columns empty instead of exporting inherited values', () => {
+    expect(jsonToCsv([JSON.parse('{"constructor":"own","toString":"text","__proto__":"data"}'), {}])).toBe('constructor,toString,__proto__\nown,text,data\n,,')
+  })
   it('array of objects with union columns', () => {
     const csv = jsonToCsv([{ a: 1, b: 2 }, { a: 3, c: 4 }])
     expect(csv).toBe('a,b,c\n1,2,\n3,,4')
@@ -18,6 +21,11 @@ describe('jsonToCsv', () => {
 })
 
 describe('csvToJson', () => {
+  it('preserves prototype-named headers as own JSON fields', () => {
+    const result = csvToJson('__proto__,constructor,toString\nkept,also kept,last')
+    expect(JSON.stringify(result)).toBe('[{"__proto__":"kept","constructor":"also kept","toString":"last"}]')
+    expect(Object.getPrototypeOf(result[0])).toBe(Object.prototype)
+  })
   it('parses with header + coercion', () => {
     expect(csvToJson('a,b\n1,true\n2,false')).toEqual([
       { a: 1, b: true },

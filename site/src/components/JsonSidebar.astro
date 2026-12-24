@@ -7,8 +7,8 @@ interface Props {
 const { toc, tools } = Astro.props
 ---
 <Button type="button" id="json-drawer-open" variant="outline" className="lg:hidden mb-4" aria-controls="json-side" aria-expanded="false">Tools and contents</Button>
-<div id="json-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="json-side" aria-label="JSON navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<div id="json-backdrop" class="fixed inset-0 z-40 bg-black/50 lg:hidden" hidden aria-hidden="true"></div>
+<aside id="json-side" aria-label="JSON navigation" class="hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 lg:block lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:border-0 lg:bg-transparent">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" id="json-drawer-close" variant="outline" size="sm">Close</Button>
@@ -16,24 +16,79 @@ const { toc, tools } = Astro.props
   <nav aria-label="On this page" class="mb-5">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
     <ul class="grid gap-1">
-      {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}
+      {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-sm px-3 py-2 text-sm leading-snug break-words text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t.label}</a></li>))}
     </ul>
   </nav>
   <nav aria-label="Studio tools">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">Studio tools</p>
     <ul class="grid gap-1">
-      {tools.map((t) => (<li><a href={t.href} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}
+      {tools.map((t) => (<li><a href={t.href} class="block rounded-sm px-3 py-2 text-sm leading-snug break-words text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t.label}</a></li>))}
     </ul>
   </nav>
 </aside>
 <script is:inline>
   (function () {
     var side = document.getElementById('json-side'), bd = document.getElementById('json-backdrop'), o = document.getElementById('json-drawer-open'), c = document.getElementById('json-drawer-close')
-    if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
-    o.addEventListener('click', function () { set(true) })
-    c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
-    side.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false) }) })
+    if (!side || !bd || !o || !c) return
+    var desktop = window.matchMedia('(min-width: 64rem)'), opened = false
+    var focusedControl = null
+    document.addEventListener('focusin', function (event) {
+      focusedControl = event.target === o || event.target === c ? event.target : null
+    })
+    function set(value, restoreFocus) {
+      opened = value && !desktop.matches
+      side.hidden = !desktop.matches && !opened
+      side.inert = side.hidden
+      side.classList.toggle('-translate-x-full', !opened)
+      bd.hidden = !opened
+      o.setAttribute('aria-expanded', String(opened))
+      if (opened) c.focus()
+      else if (restoreFocus && !desktop.matches) o.focus()
+    }
+    set(false, false)
+    side.classList.remove('hidden')
+    o.addEventListener('click', function () { set(true, false) })
+    c.addEventListener('click', function () { set(false, true) })
+    bd.addEventListener('click', function () { set(false, true) })
+    document.addEventListener('keydown', function (event) {
+      if (!opened) return
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        set(false, true)
+      } else if (event.key === 'Tab') {
+        var links = side.querySelectorAll('a[href]'), last = links[links.length - 1] || c
+        if (event.shiftKey && document.activeElement === c) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          c.focus()
+        }
+      }
+    })
+    side.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href]')
+      if (!opened || !link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      var url = new URL(link.href, location.href)
+      set(false, false)
+      if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search && url.hash) {
+        var target = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+        if (target) {
+          if (!target.hasAttribute('tabindex')) {
+            target.setAttribute('tabindex', '-1')
+            target.addEventListener('blur', function () { target.removeAttribute('tabindex') }, { once: true })
+          }
+          target.focus({ preventScroll: true })
+        }
+      }
+    })
+    desktop.addEventListener('change', function () {
+      // Responsive CSS can hide a focused control before the media event runs.
+      var focused = document.activeElement === document.body && focusedControl ? focusedControl : document.activeElement
+      var inside = side.contains(focused)
+      set(false, false)
+      if (!desktop.matches && inside) o.focus()
+      else if (desktop.matches && (focused === o || focused === c)) side.querySelector('a[href]')?.focus()
+    })
   })()
 </script>

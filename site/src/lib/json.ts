@@ -66,9 +66,7 @@ export function sortKeys(value: unknown, desc = false): unknown {
     const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) =>
       desc ? cmp(b, a) : cmp(a, b),
     )
-    const out: Record<string, unknown> = {}
-    for (const [k, v] of entries) out[k] = sortKeys(v, desc)
-    return out
+    return Object.fromEntries(entries.map(([k, v]) => [k, sortKeys(v, desc)]))
   }
   return value
 }

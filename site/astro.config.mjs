@@ -27,8 +27,8 @@ export default defineConfig({
         dir: 'ltr',
         categories: ['tools'],
         description: 'Format, validate, query, diff, and convert JSON entirely in your browser. No upload, no signup.',
-        background_color: '#f4f7f0',
-        theme_color: '#1f7a4d',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },

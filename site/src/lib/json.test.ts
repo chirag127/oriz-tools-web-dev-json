@@ -27,6 +27,12 @@ describe('format / minify', () => {
 })
 
 describe('sortKeys', () => {
+  it('preserves own __proto__ keys recursively without changing prototypes', () => {
+    const input = JSON.parse('{"z":0,"__proto__":{"nested":true},"a":[{"__proto__":"value"}]}')
+    const sorted = sortKeys(input)
+    expect(minifyJson(sorted)).toBe('{"__proto__":{"nested":true},"a":[{"__proto__":"value"}],"z":0}')
+    expect(Object.getPrototypeOf(sorted)).toBe(Object.prototype)
+  })
   it('sorts nested keys asc', () => {
     expect(minifyJson(sortKeys({ b: 1, a: { d: 4, c: 3 } }))).toBe('{"a":{"c":3,"d":4},"b":1}')
   })

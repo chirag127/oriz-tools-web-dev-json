@@ -1,5 +1,5 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
 /* Studio aliases: map the legacy studio tokens onto the shared oriz-design tokens. */
 :root {
@@ -60,12 +60,6 @@
   --diff-chg-bg: oklch(0.75 0.15 70 / 18%);
 }
 
-html {
-  font-size: 18px;
-}
-body {
-  line-height: 1.6;
-}
 code,
 kbd,
 samp,

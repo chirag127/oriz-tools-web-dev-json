@@ -19,8 +19,8 @@ export function diffJson(left: unknown, right: unknown, path = ''): DiffEntry[] 
       const keys = new Set([...Object.keys(l), ...Object.keys(r)])
       for (const k of [...keys].sort()) {
         const cp = p ? `${p}.${k}` : k
-        if (!(k in l)) out.push({ path: cp, kind: 'add', right: r[k] })
-        else if (!(k in r)) out.push({ path: cp, kind: 'remove', left: l[k] })
+        if (!Object.hasOwn(l, k)) out.push({ path: cp, kind: 'add', right: r[k] })
+        else if (!Object.hasOwn(r, k)) out.push({ path: cp, kind: 'remove', left: l[k] })
         else rec(l[k], r[k], cp)
       }
       return
@@ -52,7 +52,7 @@ export function deepEqual(a: unknown, b: unknown): boolean {
     const ka = Object.keys(a)
     const kb = Object.keys(b)
     if (ka.length !== kb.length) return false
-    return ka.every((k) => k in b && deepEqual(a[k], b[k]))
+    return ka.every((k) => Object.hasOwn(b, k) && deepEqual(a[k], b[k]))
   }
   return false
 }
