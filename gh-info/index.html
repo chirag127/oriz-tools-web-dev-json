@@ -4,14 +4,23 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>About oriz-json — JSON power tool</title>
-<meta name="description" content="About oriz-json: a 100% client-side JSON power tool (format, tree view, JSONPath, JSON/CSV, diff). This is the project info page — the live app is at json.oriz.in." />
+<meta name="description" content="About oriz-json: a 100% client-side JSON power tool (format, tree view, JSONPath, JSON/CSV, diff). This is the project info page — the live app is at oriz.in/apps/json/." />
 <link rel="canonical" href="https://chirag127.github.io/oriz-json/" />
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -42,11 +51,11 @@
   <p class="lede">A JSON power tool — format, tree view, JSONPath, JSON&harr;CSV, diff — that runs entirely in your browser.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://json.oriz.in">Open the live app &rarr;</a>
+    <a class="btn primary" href="https://oriz.in/apps/json/">Open the live app &rarr;</a>
     <a class="btn ghost" href="https://github.com/chirag127/oriz-json">Source on GitHub</a>
-    <a class="btn ghost" href="https://json.oriz.in/llms.txt">llms.txt</a>
+    <a class="btn ghost" href="https://oriz.in/apps/json/llms.txt">llms.txt</a>
   </div>
-  <p class="note">This page is <b>about</b> oriz-json. The actual tool lives at <a href="https://json.oriz.in">json.oriz.in</a>.</p>
+  <p class="note">This page is <b>about</b> oriz-json. The actual tool lives at <a href="https://oriz.in/apps/json/">oriz.in/apps/json/</a>.</p>
 
   <section class="oriz-card">
     <h2>What it is</h2>
@@ -78,9 +87,9 @@
 
   <footer>
     MIT &copy; 2026 Chirag Singhal ·
-    <a href="https://json.oriz.in">Live app</a> ·
+    <a href="https://oriz.in/apps/json/">Live app</a> ·
     <a href="https://github.com/chirag127/oriz-json">Source</a> ·
-    <a href="https://json.oriz.in/llms.txt">llms.txt</a>
+    <a href="https://oriz.in/apps/json/llms.txt">llms.txt</a>
   </footer>
 </main>
 </body>

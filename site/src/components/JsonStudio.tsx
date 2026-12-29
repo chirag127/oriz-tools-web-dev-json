@@ -600,7 +600,8 @@ function AiPanel({
     setErr('')
     setOut('')
     try {
-      const { complete } = await import('@chirag127/oz-ai')
+      // Keep the optional AI bundle off first paint; load only after the user's action.
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       let system = ''
       let userPrompt = ''
       if (mode === 'explain') {
@@ -618,7 +619,13 @@ function AiPanel({
           'You generate realistic sample JSON from a description. Return ONLY valid JSON, no prose, no code fences.'
         userPrompt = prompt || 'a user profile with nested address and a list of orders'
       }
-      const res = await complete(userPrompt, { system })
+      const res = await createAiClient().chat({
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: userPrompt },
+        ],
+        privacy: 'no-log',
+      }).text
       const cleaned = res
         .replace(/^```(?:json)?\n?/i, '')
         .replace(/```$/i, '')
@@ -634,7 +641,7 @@ function AiPanel({
   const canSend = mode !== 'explain' && out && (out.trim().startsWith('{') || out.trim().startsWith('['))
 
   return (
-    <Pane title="AI assist" hint="optional · runs via g4f, no key">
+    <Pane title="AI assist" hint="optional · powered by Oriz AI">
       <div className="flex flex-wrap gap-2">
         {(['explain', 'schema', 'generate'] as const).map((m) => (
           <Button

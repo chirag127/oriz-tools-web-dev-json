@@ -11,12 +11,13 @@ const toc = [
   { id: 'studio', label: 'JSON studio' },
   { id: 'how', label: 'Everything runs in your tab' },
 ]
+const base = import.meta.env.BASE_URL
 const tools = [
-  { label: 'Format and validate', href: '/#studio' },
-  { label: 'Tree viewer', href: '/#studio' },
-  { label: 'JSONPath', href: '/#studio' },
-  { label: 'JSON to CSV', href: '/#studio' },
-  { label: 'Diff', href: '/#studio' },
+  { label: 'Format and validate', href: `${base}#studio` },
+  { label: 'Tree viewer', href: `${base}#studio` },
+  { label: 'JSONPath', href: `${base}#studio` },
+  { label: 'JSON to CSV', href: `${base}#studio` },
+  { label: 'Diff', href: `${base}#studio` },
 ]
 const cards = [
   ['Private by design', "Parsing, diffing, and conversion use the browser's native engine. Nothing is transmitted."],
@@ -31,7 +32,7 @@ const cards = [
     <JsonSidebar toc={toc} tools={tools} />
     <article class="min-w-0 flex-1">
       <div class="space-y-2">
-        <p class="text-sm text-muted-foreground">json.oriz.in · client-side</p>
+        <p class="text-sm text-muted-foreground">oriz.in/apps/json/ · client-side</p>
         <h1 class="max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">JSON formatter, validator and converter</h1>
         <p class="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Format, validate, explore, query, diff, and convert JSON. Every byte stays in your browser.

@@ -1,6 +1,6 @@
 # oriz-json — JSON power tool
 
-Live app: https://json.oriz.in
+Live app: https://oriz.in/apps/json/
 Source: https://github.com/chirag127/oriz-json
 License: MIT (c) 2026 Chirag Singhal
 
@@ -62,7 +62,7 @@ Astro (static output) with React 19 islands and Tailwind v4. Uses shared @chirag
 
 ## Links
 
-- Live app: https://json.oriz.in
+- Live app: https://oriz.in/apps/json/
 - Info page: https://chirag127.github.io/oriz-json/
 - Source: https://github.com/chirag127/oriz-json
-- llms.txt: https://json.oriz.in/llms.txt
+- llms.txt: https://oriz.in/apps/json/llms.txt

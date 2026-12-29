@@ -13,31 +13,32 @@ const {
   description = 'Format, validate, query, diff, and convert JSON entirely in your browser. No upload, no signup, 100% client-side.',
 } = Astro.props
 
+const base = import.meta.env.BASE_URL
 const tools = [
-  { label: 'Format and validate', href: '/#studio' },
-  { label: 'Tree viewer', href: '/#studio' },
-  { label: 'JSONPath', href: '/#studio' },
-  { label: 'JSON to CSV', href: '/#studio' },
-  { label: 'Diff', href: '/#studio' },
+  { label: 'Format and validate', href: `${base}#studio` },
+  { label: 'Tree viewer', href: `${base}#studio` },
+  { label: 'JSONPath', href: `${base}#studio` },
+  { label: 'JSON to CSV', href: `${base}#studio` },
+  { label: 'Diff', href: `${base}#studio` },
 ]
 const nav = [
-  { label: 'Studio', href: '/#studio' },
+  { label: 'Studio', href: `${base}#studio` },
   { label: 'GitHub', href: 'https://github.com/chirag127/oriz-json' },
 ]
 const more = [{ label: 'Source', href: 'https://github.com/chirag127/oriz-json' }]
 ---
-<Base title={title} description={description} siteName="Oriz JSON" siteUrl="https://json.oriz.in">
+<Base title={title} description={description} siteName="Oriz JSON" siteUrl="https://oriz.in/apps/json/">
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
     <meta name="generator" content={Astro.generator} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="JSON" />
-    <script is:inline>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}))}</script>
+    <script is:inline define:vars={{ base }}>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register(`${base}sw.js`,{scope:base}))}</script>
   </Fragment>
-  <Header slot="header" name="Oriz JSON" homeHref="/" badge="JSON" section="JSON" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz JSON" homeHref={base} badge="JSON" section="JSON" nav={nav} tools={tools} />
   <slot />
   <Footer slot="footer" name="Oriz JSON" blurb="Format, validate, query, diff, and convert JSON in your browser. 100% client-side, no upload." sectionTitle="JSON" links={nav} toolsTitle="Studio tools" tools={tools} more={more} credit="Open source under MIT." />
 </Base>

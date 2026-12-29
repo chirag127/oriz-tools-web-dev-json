@@ -6,12 +6,12 @@
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-json?style=social)](https://github.com/chirag127/oriz-json/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/chirag127/oriz-json)](https://github.com/chirag127/oriz-json/commits/main)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?logo=astro&logoColor=white)](https://astro.build)
-[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://json.oriz.in)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)](https://oriz.in/apps/json/)
 
-- **Live app:** https://json.oriz.in _(canonical — Cloudflare Pages)_
+- **Live app:** https://oriz.in/apps/json/ _(canonical — Cloudflare Pages)_
 - **About / info:** https://chirag127.github.io/oriz-json/ _(GitHub Pages landing)_
 - **Repo:** https://github.com/chirag127/oriz-json
-- **llms.txt:** https://json.oriz.in/llms.txt
+- **llms.txt:** https://oriz.in/apps/json/llms.txt
 
 JSON power tool that runs entirely in your browser — format, minify, validate, explore as a tree, query with JSONPath, convert JSON ↔ CSV, diff two JSONs, and sort keys.
 
@@ -60,7 +60,7 @@ npm test        # vitest — pure-logic unit tests
 npm run build   # static output → dist/
 ```
 
-Two surfaces: the CF Pages **live app** (`json.oriz.in`) and a separate GitHub Pages **info page** (`gh-info/`, deployed by `.github/workflows/gh-pages-info.yml`).
+Two surfaces: the CF Pages **live app** (`oriz.in/apps/json/`) and a separate GitHub Pages **info page** (`gh-info/`, deployed by `.github/workflows/gh-pages-info.yml`).
 
 ## Part of the oriz family
 
