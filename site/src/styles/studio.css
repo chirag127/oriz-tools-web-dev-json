@@ -60,7 +60,7 @@
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-top: 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-family: var(--oz-font-mono);
   overflow-wrap: anywhere;
 }
@@ -97,7 +97,7 @@
   border: 1px solid var(--tree-hair);
   border-radius: var(--oz-radius-m);
   font-family: var(--oz-font-mono);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   overflow: auto;
   max-height: 30rem;
@@ -109,7 +109,7 @@
 .diff-pill {
   height: auto;
   font-family: var(--oz-font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   padding: 0.3rem 0.65rem;
 }
 .diff-pill--add {
@@ -138,7 +138,7 @@
   padding: 0.4rem 0.6rem;
   border-radius: var(--oz-radius-s);
   font-family: var(--oz-font-mono);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   border-left: 3px solid transparent;
 }
 .diff-row--add {
@@ -175,7 +175,7 @@
 /* ===== Tree viewer: signature organic connectors ===== */
 .tree {
   font-family: var(--oz-font-mono);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .tree-body {
   max-height: 30rem;

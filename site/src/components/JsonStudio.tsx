@@ -1,11 +1,11 @@
-import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-shell/ui/tabs'
+import { Alert, AlertDescription } from '@chirag127/oriz-ui/alert'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs'
 import { downloadBlob, formatBytes, onDropZone, readAsText } from '@chirag127/oz-file'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { DiffEntry } from '../lib/diff'
@@ -106,7 +106,7 @@ export default function JsonStudio() {
       <div className="editor-shell">
         <div className="editor-col">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <Label htmlFor="json-input" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="json-input" className="font-mono text-sm uppercase tracking-wider text-muted-foreground">
               Input JSON
             </Label>
             <div className="flex gap-2">
@@ -306,7 +306,7 @@ function FormatPanel({
     <Pane title="Format, minify, sort">
       <div className="flex flex-wrap items-end gap-2">
         <div className="grid gap-1">
-          <Label htmlFor="indent" className="text-xs uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor="indent" className="text-sm uppercase tracking-wide text-muted-foreground">
             Indent
           </Label>
           <NativeSelect

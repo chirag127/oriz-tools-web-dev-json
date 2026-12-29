@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 
 interface Props {
   title?: string
@@ -38,7 +38,26 @@ const more = [{ label: 'Source', href: 'https://github.com/chirag127/oriz-json' 
     <meta name="apple-mobile-web-app-title" content="JSON" />
     <script is:inline define:vars={{ base }}>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register(`${base}sw.js`,{scope:base}))}</script>
   </Fragment>
-  <Header slot="header" name="Oriz JSON" homeHref={base} badge="JSON" section="JSON" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz JSON" homeHref={base} nav={nav} tools={tools} />
   <slot />
-  <Footer slot="footer" name="Oriz JSON" blurb="Format, validate, query, diff, and convert JSON in your browser. 100% client-side, no upload." sectionTitle="JSON" links={nav} toolsTitle="Studio tools" tools={tools} more={more} credit="Open source under MIT." />
+  <Footer
+    slot="footer"
+    name="Oriz JSON"
+    blurb="Format, validate, query, diff, and convert JSON in your browser. 100% client-side, no upload."
+    sectionTitle="JSON"
+    links={nav}
+    toolsTitle="Studio tools"
+    tools={tools}
+    more={more}
+    home={{ label: 'Oriz home', href: 'https://oriz.in/' }}
+    legal={[
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ]}
+    copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `}
+    license="MIT"
+    sourceHref="https://github.com/chirag127"
+    credit="Open source under MIT."
+  />
 </Base>

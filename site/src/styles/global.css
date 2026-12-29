@@ -1,7 +1,8 @@
-@import '@chirag127/oriz-design/globals.css';
-@import '@chirag127/oriz-shell/shell.css';
+@import '@chirag127/oriz-theme/globals.css';
+@import '@chirag127/oriz-theme/shell.css';
+@import '@chirag127/oriz-astro/sources.css';
 
-/* Studio aliases: map the legacy studio tokens onto the shared oriz-design tokens. */
+/* Studio aliases: map the legacy studio tokens onto the shared Oriz theme tokens. */
 :root {
   --oz-bg: var(--background);
   --oz-fg: var(--foreground);
@@ -65,4 +66,13 @@ kbd,
 samp,
 pre {
   font-family: var(--font-mono);
+}
+
+/* Keep studio controls usable by touch without changing data-output styling. */
+#studio :is(button, select, [data-slot='button']),
+#json-drawer-open,
+#json-drawer-close,
+#json-side a {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
 }
