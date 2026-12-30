@@ -22,8 +22,13 @@ export function flatten(value: unknown, prefix = ''): FlatRow[] {
   return rows
 }
 
-function csvCell(v: unknown, delimiter = ','): string {
-  const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v)
+function csvCell(v: unknown, delimiter: string, spreadsheetSafe: boolean): string {
+  let s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v)
+  // Spreadsheet programs can interpret formulas after leading whitespace or controls.
+  // Prefix leading controls too, even when they are not followed by a formula.
+  if (spreadsheetSafe && /^[\s\u0000-\u001f\u007f-\u009f]*[=+\-@＝＋－＠\u0000-\u001f\u007f-\u009f]/u.test(s)) {
+    s = `'${s}`
+  }
   const needs = s.includes(delimiter) || /["\n\r]/.test(s)
   return needs ? `"${s.replace(/"/g, '""')}"` : s
 }
@@ -31,15 +36,16 @@ function csvCell(v: unknown, delimiter = ','): string {
 /**
  * JSON → CSV. Input must be an array of objects (rows) OR array of primitives.
  * Column union is derived from all row keys, order = first-seen.
+ * Spreadsheet mode prefixes potentially dangerous cells; interchange leaves cell text unchanged.
  */
-export function jsonToCsv(value: unknown, delimiter = ','): string {
+export function jsonToCsv(value: unknown, delimiter = ',', mode: 'spreadsheet' | 'interchange' = 'interchange'): string {
   if (!Array.isArray(value)) throw new Error('CSV export needs a top-level JSON array')
   if (value.length === 0) return ''
   const allObjects = value.every((r) => r && typeof r === 'object' && !Array.isArray(r))
   if (!allObjects) {
     // array of scalars/mixed → single "value" column
     const header = 'value'
-    const body = value.map((r) => csvCell(r, delimiter)).join('\n')
+    const body = value.map((r) => csvCell(r, delimiter, mode === 'spreadsheet')).join('\n')
     return `${header}\n${body}`
   }
   const cols: string[] = []
@@ -48,9 +54,10 @@ export function jsonToCsv(value: unknown, delimiter = ','): string {
       if (!cols.includes(k)) cols.push(k)
     }
   }
-  const head = cols.map((c) => csvCell(c, delimiter)).join(delimiter)
+  const spreadsheetSafe = mode === 'spreadsheet'
+  const head = cols.map((c) => csvCell(c, delimiter, spreadsheetSafe)).join(delimiter)
   const lines = (value as Record<string, unknown>[]).map((row) =>
-    cols.map((c) => csvCell(Object.hasOwn(row, c) ? row[c] : undefined, delimiter)).join(delimiter),
+    cols.map((c) => csvCell(Object.hasOwn(row, c) ? row[c] : undefined, delimiter, spreadsheetSafe)).join(delimiter),
   )
   return [head, ...lines].join('\n')
 }

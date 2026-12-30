@@ -1,0 +1,21 @@
+# oriz-json
+
+> JSON formatting, conversion and diff run locally. Optional AI sends input to eligible providers and may fail over; their logging practices cannot be verified. Avoid confidential or personal information. No signup.
+
+Live app: https://oriz.in/apps/json/
+Full text for LLM ingestion: https://oriz.in/apps/json/llms-full.txt
+
+## Tools
+
+- [Format / minify / validate](https://oriz.in/apps/json/): beautify with 2/4/tab indent, minify, live validity with line:col error location + byte/node/key/depth stats.
+- [Tree viewer](https://oriz.in/apps/json/): collapsible tree with organic branch connectors, expand/collapse-all, syntax-colored values, per-node expand for large payloads.
+- [JSONPath query](https://oriz.in/apps/json/): run jsonpath-plus expressions like `$..author` or `$.store.book[*].author`, lazy-loaded on first use.
+- [JSON to CSV / CSV to JSON](https://oriz.in/apps/json/): array-of-objects -> CSV (union columns, RFC quoting) and CSV -> JSON (typed coercion).
+- [Diff](https://oriz.in/apps/json/): deep structural diff of two JSONs with add/remove/change summary and per-path detail.
+- [Sort keys](https://oriz.in/apps/json/): recursive A->Z / Z->A key sort.
+- [AI assist (optional)](https://oriz.in/apps/json/): explain a structure, infer a JSON Schema (draft-07), or generate sample JSON via @chirag127/oz-ai (g4f, no key). Degrades gracefully; core tools work offline.
+
+## About
+
+- [Info page](https://chirag127.github.io/oriz-json/): what oriz-json is, features, tech, links.
+- [Source](https://github.com/chirag127/oriz-json): MIT-licensed, Astro static + React island + Tailwind v4.

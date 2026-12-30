@@ -20,7 +20,7 @@ const tools = [
   { label: 'Diff', href: `${base}#studio` },
 ]
 const cards = [
-  ['Private by design', "Parsing, diffing, and conversion use the browser's native engine. Nothing is transmitted."],
+  ['Local core tools', "Parsing, diffing, and conversion run in your browser. Optional AI sends input to providers."],
   ['Fast first paint', 'Static HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.'],
   ['Deep tree view', 'Organic branch connectors, collapse-all, and a per-node expand for large payloads.'],
   ['Optional AI', 'Explain a structure, infer a schema, or generate sample JSON. Falls back gracefully.'],
@@ -35,8 +35,8 @@ const cards = [
         <p class="text-sm text-muted-foreground">oriz.in/apps/json/ · client-side</p>
         <h1 class="max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">JSON formatter, validator and converter</h1>
         <p class="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Format, validate, explore, query, diff, and convert JSON. Every byte stays in your browser.
-          No upload. No signup.
+          Format, validate, explore, query, diff, and convert JSON locally. Optional AI sends input to eligible providers.
+          No signup.
         </p>
         <div class="hero__features">
           {features.map((f) => <Badge variant="outline" className="h-auto px-3 py-1 font-mono text-sm">{f}</Badge>)}
@@ -46,7 +46,7 @@ const cards = [
         <JsonStudio client:load />
       </section>
       <section id="how" class="mt-10 scroll-mt-4 space-y-3">
-        <h2 class="text-2xl font-semibold">Everything runs in your tab</h2>
+        <h2 class="text-2xl font-semibold">How it works</h2>
         <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
           {cards.map(([h, p]) => (
             <li>

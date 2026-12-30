@@ -1,0 +1,154 @@
+{
+  "name": "json",
+  "predecessor": "04bc792bbd27ef68a5a02f4fc0781c5777424dd9151fedde1cf41230756a87d4",
+  "count": 31,
+  "treeSha256": "cc73f849d5565b69998140ae6e2ddb3de163ed4e03737c11a2a72ffb4d806184",
+  "files": [
+    {
+      "path": ".well-known/assetlinks.json",
+      "sha256": "15ad9c1ba8d9789498356b06f1b713bf3dc2ba35e44818f257bcc336832759d1"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "sha256": "48d067268e131d7ecd5651716eb0a3044d1284bb6245117e4f59878c8f9bd650"
+    },
+    {
+      "path": "_astro/JsonStudio.BUpAAwl9.js",
+      "sha256": "49c28da70246fd04b4d963969ef416b1eecd0c254c93e6b9f901fd0d01f1dd59"
+    },
+    {
+      "path": "_astro/client.BAz-NuVa.js",
+      "sha256": "da85546ee50ac652c8cb079eae1cd206daf6a226900601e7a609df2bc2e89d89"
+    },
+    {
+      "path": "_astro/command-palette.Dqaf6gXL.js",
+      "sha256": "5e8d1c10202ec4b065a4f4dad802dc1b4795f7893f7841e73c4d03532ee9c0a2"
+    },
+    {
+      "path": "_astro/diff.dJmBCOEu.js",
+      "sha256": "1e45f34715f18554e9f4e63c56057ab341d0e151ab5c7e785f115806ff7b6e43"
+    },
+    {
+      "path": "_astro/dist.B5yXq_J-.js",
+      "sha256": "e4365d3a7533ca30876dc5744dfe21aea288d8bba2c58c7a06de05d8d17f685a"
+    },
+    {
+      "path": "_astro/index-browser-esm.BEKHUyT-.js",
+      "sha256": "ed51ba7d78ff66cda27b9c3dcd3555e5f3ac187cd4a8fce280a874c3b692afca"
+    },
+    {
+      "path": "_astro/index.D31CVU0c.css",
+      "sha256": "d0cf0e544b06acf82f0c1e3366aecbc500f5eb275b52fc30352e0d705c26e5fc"
+    },
+    {
+      "path": "_astro/preload-helper.W81a4K1T.js",
+      "sha256": "6758d9625476242211841278c0b913e2ad06b907c9e3268b0c1e8d4c11516fd9"
+    },
+    {
+      "path": "_astro/react-dom.CgtijkOq.js",
+      "sha256": "c9017dc210909c12a8aca59b025c18ff17b36f4ba84101fa4fb2aca8ae06d137"
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "031fc53d453a98339a2caddbf7af1b1ca14572379841e9c11b299b4dc77b0d14"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "sha256": "e83ae65d472b21fc7d2ed0e0e6f1e6f5a9ddaea63e85b8a812fd8bdcb243566b"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "sha256": "76e5fd3d8948adacbd8bfb80dc60b2357c684509488192a07f7c401ad5dfc47d"
+    },
+    {
+      "path": "icons/icon-256.png",
+      "sha256": "f7408dde3b3717b368955c7dd70933669c5be0ec4474941051b16ff47f7b2e05"
+    },
+    {
+      "path": "icons/icon-384.png",
+      "sha256": "e37482c1a65275adb3f6c82e4db307e031d2e7e1899723d91690ffdb62c0197c"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "sha256": "3859479783852094468d0f3349aaf41a274119041ae38e9d19cafaca910adb2b"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "sha256": "cfb14cde118cdc5cc775350c62301686f8c69bb1183c3b0317060ab7883f2432"
+    },
+    {
+      "path": "icons/icon-maskable.svg",
+      "sha256": "c6914e02c1f10f22bd79a7c566fe4413bd8fb1168e25335b7dc080caaac22050"
+    },
+    {
+      "path": "icons/icon.svg",
+      "sha256": "dd24438a2dd7c6178d99f217b417265c731ad02c482b7cbb110d2644e404f9fc"
+    },
+    {
+      "path": "index.html",
+      "sha256": "15875073404e1cc36db3dafeff39765ca728de2bc2ea7ab03ee785d5ad9e0841"
+    },
+    {
+      "path": "llms-full.txt",
+      "sha256": "ea2d4120a3ae2c64afd2512597f73fa4916579cbc780e7c75ca581549d6213e8"
+    },
+    {
+      "path": "llms.txt",
+      "sha256": "c57695b0c8f84aebba5c643c3450ab8fa48b990e5842fc4c7ff3ce2f70bd20fc"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "ff1076c53404f2301ab1dd7c23c83f7cc1cfc57d1ece3017d1be026ffa218445"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "ae9ce83a2982d76020c2cf86d1d65f6a84580f1b700dbcc261781319980c2364"
+    },
+    {
+      "path": "screenshots/desktop.png",
+      "sha256": "31688d3a840db0f1736c4b64157b9fab184323e33c0bb01702862e5abe9c5d6a"
+    },
+    {
+      "path": "screenshots/mobile.png",
+      "sha256": "e26ff352f334662341c60ce18dca470b7149a2714aca8a9bf503b752b8a1efe2"
+    },
+    {
+      "path": "sitemap-0.xml",
+      "sha256": "29826c7fd01b968a683f85e21da308beb0fde6b87a5bca866c7efd35aa2e135f"
+    },
+    {
+      "path": "sitemap-index.xml",
+      "sha256": "0e17f7fca3ec11903bb0fa602f0f4bb340b72d40cba092feb447e67c4399d8f7"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "c43fc7b5c8f0d3bd209aff2c5d2f5092f0424bf34bbe7b274b815bfcb1a15189"
+    },
+    {
+      "path": "workbox-2aad3e9c.js",
+      "sha256": "1b71d3683aec3af865c60c6536dde9f3eda9510f1db06fbd2bbd326ff62ea393"
+    }
+  ],
+  "changed": [
+    {
+      "path": "_astro/index.B045v4Xz.css",
+      "before": "a63b3b961e544badd9393ceeedeab7cdf4364ae100edf2843a756917dfc60959",
+      "after": null
+    },
+    {
+      "path": "_astro/index.D31CVU0c.css",
+      "before": null,
+      "after": "d0cf0e544b06acf82f0c1e3366aecbc500f5eb275b52fc30352e0d705c26e5fc"
+    },
+    {
+      "path": "index.html",
+      "before": "32f98b9a54b2a299ee9ae66df17e03a009cd277fdb9a75518c51db4fabdcf1a6",
+      "after": "15875073404e1cc36db3dafeff39765ca728de2bc2ea7ab03ee785d5ad9e0841"
+    },
+    {
+      "path": "sw.js",
+      "before": "120299dcc1668f852142e4b2c55a2418a84ff6f37f04afd9a90cf77e5c2d36c9",
+      "after": "c43fc7b5c8f0d3bd209aff2c5d2f5092f0424bf34bbe7b274b815bfcb1a15189"
+    }
+  ]
+}

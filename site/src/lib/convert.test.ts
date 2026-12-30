@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { jsonToCsv, csvToJson, splitCsvLine, flatten } from './convert'
+import { jsonToCsv, csvToJson, parseCsv, splitCsvLine, flatten } from './convert'
 
 describe('jsonToCsv', () => {
   it('leaves missing prototype-named columns empty instead of exporting inherited values', () => {
@@ -17,6 +17,45 @@ describe('jsonToCsv', () => {
   })
   it('throws on non-array', () => {
     expect(() => jsonToCsv({ a: 1 })).toThrow()
+  })
+  it('protects formula-leading headers and values after whitespace and controls', () => {
+    const row = {
+      '=header': '=SUM(1,2)',
+      ' \t+header': '\t+cmd',
+      '\r-header': '\n-42',
+      '\u00a0@header': '\u0001@cmd',
+      normal: 'ordinary',
+    }
+    expect(parseCsv(jsonToCsv([row], ',', 'spreadsheet'))).toEqual([
+      ["'=header", "' \t+header", "'\r-header", "'\u00a0@header", 'normal'],
+      ["'=SUM(1,2)", "'\t+cmd", "'\n-42", "'\u0001@cmd", 'ordinary'],
+    ])
+  })
+  it('protects fullwidth formula characters in headers and values', () => {
+    const row = { '＝header': '＝1', ' ＋header': ' ＋cmd', '－header': '－42', '＠header': '＠cmd' }
+    expect(parseCsv(jsonToCsv([row], ',', 'spreadsheet'))).toEqual([
+      ["'＝header", "' ＋header", "'－header", "'＠header"],
+      ["'＝1", "' ＋cmd", "'－42", "'＠cmd"],
+    ])
+  })
+  it('protects leading controls and negative numbers, including in scalar arrays', () => {
+    expect(parseCsv(jsonToCsv(['\tplain', ' \rplain', '\u0085plain', ' \ufeff=1', -42, '  safe'], ',', 'spreadsheet'))).toEqual([
+      ['value'], ["'\tplain"], ["' \rplain"], ["'\u0085plain"], ["' \ufeff=1"], ["'-42"], ['  safe'],
+    ])
+  })
+  it('quotes protected headers and values with delimiters, quotes and newlines', () => {
+    const csv = jsonToCsv([{ '=a;b': '=say "hello";\nnext' }], ';', 'spreadsheet')
+    expect(csv).toBe('"\'=a;b"\n"\'=say ""hello"";\nnext"')
+    expect(parseCsv(csv, ';')).toEqual([["'=a;b"], ["'=say \"hello\";\nnext"]])
+  })
+  it('keeps dangerous text unchanged for interchange and round trips it', () => {
+    const rows = [{ '=header': '=SUM(1,2)', ' \t+name': '\n@value', safe: 'quoted "text"' }]
+    const csv = jsonToCsv(rows, ',', 'interchange')
+    expect(parseCsv(csv)).toEqual([
+      ['=header', ' \t+name', 'safe'],
+      ['=SUM(1,2)', '\n@value', 'quoted "text"'],
+    ])
+    expect(csvToJson(csv)).toEqual(rows)
   })
 })
 

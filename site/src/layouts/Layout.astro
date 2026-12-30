@@ -10,7 +10,7 @@ interface Props {
 }
 const {
   title = 'oriz-json — JSON power tool',
-  description = 'Format, validate, query, diff, and convert JSON entirely in your browser. No upload, no signup, 100% client-side.',
+  description = 'Format, validate, query, diff, and convert JSON locally. Optional AI sends input to eligible providers; no signup.',
 } = Astro.props
 
 const base = import.meta.env.BASE_URL
@@ -25,7 +25,10 @@ const nav = [
   { label: 'Studio', href: `${base}#studio` },
   { label: 'GitHub', href: 'https://github.com/chirag127/oriz-json' },
 ]
-const more = [{ label: 'Source', href: 'https://github.com/chirag127/oriz-json' }]
+const more = [
+  { label: 'Source', href: 'https://github.com/chirag127/oriz-json' },
+  { label: 'Third-party notices', href: `${base}THIRD-PARTY-NOTICES.txt` },
+]
 ---
 <Base title={title} description={description} siteName="Oriz JSON" siteUrl="https://oriz.in/apps/json/">
   <Fragment slot="head">
@@ -43,7 +46,7 @@ const more = [{ label: 'Source', href: 'https://github.com/chirag127/oriz-json' 
   <Footer
     slot="footer"
     name="Oriz JSON"
-    blurb="Format, validate, query, diff, and convert JSON in your browser. 100% client-side, no upload."
+    blurb="Format, validate, query, diff, and convert JSON locally. Optional AI sends input to providers."
     sectionTitle="JSON"
     links={nav}
     toolsTitle="Studio tools"

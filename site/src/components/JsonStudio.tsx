@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tab
 import { downloadBlob, formatBytes, onDropZone, readAsText } from '@chirag127/oz-file'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { DiffEntry } from '../lib/diff'
+import { csvToJson, jsonToCsv } from '../lib/convert'
 import { byteLength, formatJson, jsonStats, minifyJson, parseJson, repairJson, sortKeys } from '../lib/json'
 import JsonTree from './JsonTree'
 
@@ -447,32 +448,50 @@ function ConvertPanel({
 }) {
   const [out, setOut] = useState('')
   const [err, setErr] = useState('')
+  const [csvMode, setCsvMode] = useState<'spreadsheet' | 'interchange'>('spreadsheet')
+  const [outputFormat, setOutputFormat] = useState<'json' | 'csv'>('csv')
+  const [outputCsvMode, setOutputCsvMode] = useState<'spreadsheet' | 'interchange'>('spreadsheet')
 
-  const toCsv = async () => {
+  const toCsv = () => {
     setErr('')
     const p = parseJson(text)
     if (!p.ok) return setErr('Input is not valid JSON')
     try {
-      const { jsonToCsv } = await import('../lib/convert')
-      setOut(jsonToCsv(p.value))
+      setOut(jsonToCsv(p.value, ',', csvMode))
+      setOutputFormat('csv')
+      setOutputCsvMode(csvMode)
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e))
     }
   }
-  const toJson = async () => {
+  const toJson = () => {
     setErr('')
     try {
-      const { csvToJson } = await import('../lib/convert')
       setOut(JSON.stringify(csvToJson(text), null, 2))
+      setOutputFormat('json')
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e))
     }
   }
-
-  const isJson = out.startsWith('[') || out.startsWith('{')
 
   return (
     <Pane title="JSON ↔ CSV">
+      <div className="grid gap-1">
+        <Label htmlFor="csv-export-mode">CSV export mode</Label>
+        <NativeSelect
+          id="csv-export-mode"
+          value={csvMode}
+          onChange={(e) => setCsvMode(e.target.value as 'spreadsheet' | 'interchange')}
+        >
+          <NativeSelectOption value="spreadsheet">Spreadsheet-safe</NativeSelectOption>
+          <NativeSelectOption value="interchange">Lossless CSV interchange (not spreadsheet-safe)</NativeSelectOption>
+        </NativeSelect>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {csvMode === 'spreadsheet'
+          ? 'Spreadsheet-safe export prefixes potentially dangerous headers and values with an apostrophe, changing their text.'
+          : 'Warning: lossless CSV interchange preserves exported cell text but can execute formulas in spreadsheet software. Use only with trusted data and non-spreadsheet consumers. CSV→JSON may change value types.'}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={toCsv}>JSON → CSV</Button>
         <Button variant="outline" onClick={toJson}>
@@ -485,17 +504,26 @@ function ConvertPanel({
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        JSON→CSV needs a top-level array of objects. CSV→JSON reads row 1 as header.
+        JSON→CSV needs a top-level array. CSV→JSON reads row 1 as header and coerces numbers, booleans and null.
       </p>
       {err && <ErrorAlert>{err}</ErrorAlert>}
       {out ? (
-        <Output
-          value={out}
-          copied={copied}
-          onCopy={onCopy}
-          filename={isJson ? 'converted.json' : 'converted.csv'}
-          mime={isJson ? 'application/json' : 'text/csv'}
-        />
+        <>
+          {outputFormat === 'csv' && (
+            <p className="text-sm text-muted-foreground">
+              {outputCsvMode === 'spreadsheet'
+                ? 'Output: spreadsheet-safe CSV (dangerous cell text is prefixed).'
+                : 'Output: lossless CSV interchange. Warning: opening it in spreadsheet software may execute formulas.'}
+            </p>
+          )}
+          <Output
+            value={out}
+            copied={copied}
+            onCopy={onCopy}
+            filename={outputFormat === 'json' ? 'converted.json' : 'converted.csv'}
+            mime={outputFormat === 'json' ? 'application/json' : 'text/csv'}
+          />
+        </>
       ) : (
         <EmptyState text=" " />
       )}
@@ -642,6 +670,10 @@ function AiPanel({
 
   return (
     <Pane title="AI assist" hint="optional · powered by Oriz AI">
+      <p className="text-sm text-muted-foreground">
+        AI sends your input to eligible providers and may retry with another provider. The no-log floor excludes
+        providers with unknown logging, but cannot verify their practices. Avoid confidential or personal information.
+      </p>
       <div className="flex flex-wrap gap-2">
         {(['explain', 'schema', 'generate'] as const).map((m) => (
           <Button

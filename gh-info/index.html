@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>About oriz-json — JSON power tool</title>
-<meta name="description" content="About oriz-json: a 100% client-side JSON power tool (format, tree view, JSONPath, JSON/CSV, diff). This is the project info page — the live app is at oriz.in/apps/json/." />
+<meta name="description" content="About oriz-json: local JSON tools with optional AI that sends input to providers. The live app is at oriz.in/apps/json/." />
 <link rel="canonical" href="https://chirag127.github.io/oriz-json/" />
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
@@ -12,7 +12,7 @@
     const applyTheme = () => {
       let choice;
       try { choice = localStorage.getItem('theme'); } catch {}
-      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -48,7 +48,7 @@
 <main id="main" tabindex="-1" class="oriz-page oriz-reading">
   <span class="badge">Project info · not the app</span>
   <h1>oriz-<span class="a">json</span></h1>
-  <p class="lede">A JSON power tool — format, tree view, JSONPath, JSON&harr;CSV, diff — that runs entirely in your browser.</p>
+  <p class="lede">A JSON power tool with local format, tree view, JSONPath, JSON&harr;CSV and diff, plus optional AI.</p>
 
   <div class="cta">
     <a class="btn primary" href="https://oriz.in/apps/json/">Open the live app &rarr;</a>
@@ -59,7 +59,7 @@
 
   <section class="oriz-card">
     <h2>What it is</h2>
-    <p>oriz-json is a client-side JSON workbench: paste, drop a file, or load a sample, then format, validate, explore, query, diff, and convert — with an optional AI assist. Nothing is uploaded; everything runs in the tab.</p>
+    <p>oriz-json formats, validates, explores, queries, diffs and converts JSON locally. Optional AI sends input to eligible providers and may retry with another provider. The no-log floor excludes providers with unknown logging but cannot verify their practices. Avoid confidential or personal information.</p>
   </section>
 
   <section class="oriz-card">
@@ -81,7 +81,7 @@
       <li>Client-only <b>Astro</b> static site + a small React island; Tailwind v4.</li>
       <li>Optional <b>g4f AI</b> via <a href="https://github.com/chirag127/oz-ai"><code>@chirag127/oz-ai</code></a> — no API key.</li>
       <li><b>PWA-installable</b>; heavy libs dynamically imported per feature.</li>
-      <li><b>100% in-browser</b> — no upload, no signup, free, MIT-licensed.</li>
+      <li><b>Local core tools</b> — optional AI sends input to providers. No signup; MIT-licensed.</li>
     </ul>
   </section>
 

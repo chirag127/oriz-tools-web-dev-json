@@ -1,6 +1,6 @@
 # oriz-json
 
-> JSON power tool that runs 100% in the browser — format, minify, validate, tree view, JSONPath query, JSON↔CSV, deep diff, sort keys, optional g4f AI. No upload, no signup, no server.
+> JSON formatting, conversion and diff run locally. Optional AI sends input to eligible providers and may fail over; their logging practices cannot be verified. Avoid confidential or personal information. No signup.
 
 Live app: https://oriz.in/apps/json/
 Full text for LLM ingestion: https://oriz.in/apps/json/llms-full.txt

@@ -28,7 +28,7 @@ export default defineConfig({
         lang: 'en',
         dir: 'ltr',
         categories: ['tools'],
-        description: 'Format, validate, query, diff, and convert JSON entirely in your browser. No upload, no signup.',
+        description: 'Format, validate, query, diff, and convert JSON locally. Optional AI sends input to providers.',
         background_color: '#ffffff',
         theme_color: '#ffffff',
         icons: [
@@ -48,18 +48,6 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2,json,txt,webmanifest}'],
         navigateFallback: '/apps/json/',
         navigateFallbackDenylist: [/^\/(?!apps\/json\/)/, /\/[^/?]+\.[^/?]+(?:\?|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.origin !== self.location.origin,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-json-ai',
-              networkTimeoutSeconds: 20,
-              expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
       devOptions: { enabled: false },
     }),
